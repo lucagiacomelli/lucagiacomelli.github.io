@@ -47,4 +47,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ─── HERO: pointer + scroll depth effect ──
+  const hero = document.getElementById('hero');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (hero && !prefersReducedMotion.matches) {
+    const updateHeroScroll = () => {
+      const progress = Math.max(0, Math.min(1, window.scrollY / 420));
+      hero.style.setProperty('--hero-scroll', progress.toFixed(3));
+    };
+
+    hero.addEventListener('pointermove', (event) => {
+      const rect = hero.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      const tiltX = (x - 50) / 18;
+      const tiltY = (50 - y) / 24;
+
+      hero.style.setProperty('--hero-pointer-x', `${x.toFixed(2)}%`);
+      hero.style.setProperty('--hero-pointer-y', `${y.toFixed(2)}%`);
+      hero.style.setProperty('--hero-tilt-x', `${tiltX.toFixed(2)}deg`);
+      hero.style.setProperty('--hero-tilt-y', `${tiltY.toFixed(2)}deg`);
+    });
+
+    hero.addEventListener('pointerleave', () => {
+      hero.style.setProperty('--hero-tilt-x', '0deg');
+      hero.style.setProperty('--hero-tilt-y', '0deg');
+    });
+
+    window.addEventListener('scroll', updateHeroScroll, { passive: true });
+    updateHeroScroll();
+  }
+
 });

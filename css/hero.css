@@ -3,6 +3,11 @@
    ───────────────────────────────────────── */
 
 #hero {
+  --hero-pointer-x: 50%;
+  --hero-pointer-y: 40%;
+  --hero-scroll: 0;
+  --hero-tilt-x: 0deg;
+  --hero-tilt-y: 0deg;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -24,12 +29,137 @@
   opacity: 0.45;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+  transform: translateY(calc(var(--hero-scroll) * -26px));
+  will-change: transform;
+}
+
+#hero::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(520px 360px at var(--hero-pointer-x) var(--hero-pointer-y), rgba(29, 78, 216, 0.08), transparent 70%),
+    radial-gradient(560px 400px at 78% 22%, rgba(17, 17, 17, 0.05), transparent 70%);
+  transform: translateY(calc(var(--hero-scroll) * -42px));
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hero-ambient {
+  position: absolute;
+  inset: -12% -8%;
+  pointer-events: none;
+  transform: perspective(1200px) rotateX(var(--hero-tilt-y)) rotateY(var(--hero-tilt-x));
+  transform-style: preserve-3d;
+}
+
+.hero-streams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.52;
+  overflow: visible;
+}
+
+.hero-streams path {
+  fill: none;
+  stroke: rgba(29, 78, 216, 0.22);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-dasharray: 3 14;
+  animation: streamFlow 14s linear infinite;
+}
+
+.hero-streams path:nth-child(2) {
+  stroke: rgba(17, 17, 17, 0.18);
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+
+.hero-streams path:nth-child(3) {
+  stroke: rgba(29, 78, 216, 0.16);
+  animation-duration: 22s;
+}
+
+.hero-streams::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(100% 100% at 50% 55%, transparent 36%, rgba(255, 255, 255, 0.66) 100%);
+  pointer-events: none;
+}
+
+.hero-orb,
+.hero-ring,
+.hero-noise {
+  position: absolute;
+  will-change: transform;
+}
+
+.hero-orb {
+  border-radius: 50%;
+  filter: blur(22px);
+  opacity: 0.6;
+}
+
+.hero-orb-a {
+  width: clamp(260px, 24vw, 420px);
+  aspect-ratio: 1;
+  right: clamp(-80px, -5vw, 20px);
+  top: clamp(0px, 9vh, 110px);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(29, 78, 216, 0.2) 40%, rgba(29, 78, 216, 0) 78%);
+  animation: heroFloatA 10s ease-in-out infinite;
+}
+
+.hero-orb-b {
+  width: clamp(180px, 18vw, 300px);
+  aspect-ratio: 1;
+  left: clamp(-50px, -6vw, 10px);
+  bottom: clamp(20px, 10vh, 140px);
+  background: radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.88), rgba(17, 17, 17, 0.16) 44%, rgba(17, 17, 17, 0) 78%);
+  animation: heroFloatB 14s ease-in-out infinite;
+}
+
+.hero-ring {
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  mix-blend-mode: multiply;
+}
+
+.hero-ring-a {
+  width: min(66vw, 860px);
+  height: min(66vw, 860px);
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(18deg);
+  animation: heroSpinSlow 34s linear infinite;
+}
+
+.hero-ring-b {
+  width: min(44vw, 600px);
+  height: min(44vw, 600px);
+  top: 40%;
+  left: 58%;
+  border-color: rgba(29, 78, 216, 0.16);
+  transform: translate(-50%, -50%) rotate(-12deg);
+  animation: heroSpinFast 18s linear infinite;
+}
+
+.hero-noise {
+  inset: 0;
+  opacity: 0.2;
+  background-image: radial-gradient(rgba(17, 17, 17, 0.08) 0.6px, transparent 0.6px);
+  background-size: 2px 2px;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
 }
 
 /* ─── INNER WRAPPER ───────────────────── */
 
 .hero-inner {
   position: relative;
+  z-index: 3;
   max-width: 1100px;
   margin: 0 auto;
   width: 100%;
@@ -96,7 +226,12 @@
 .hero-headline em {
   font-style: italic;
   font-weight: 300;
-  color: var(--muted);
+  color: transparent;
+  background: linear-gradient(104deg, #6f6f6f 14%, #1d4ed8 48%, #4f4f4f 84%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: textShimmer 8s ease-in-out infinite;
 }
 
 /* ─── BOTTOM ROW ──────────────────────── */
@@ -130,6 +265,7 @@
 
 .scroll-hint {
   position: absolute;
+  z-index: 3;
   bottom: 2.5rem;
   left: 50%;
   transform: translateX(-50%);
@@ -161,4 +297,48 @@
   #hero { padding: 7rem 1.5rem 5rem; }
   .hero-bottom { flex-direction: column; align-items: flex-start; }
   .hero-actions { align-items: flex-start; }
+  .hero-ring-a { width: min(90vw, 640px); height: min(90vw, 640px); }
+  .hero-ring-b { width: min(62vw, 430px); height: min(62vw, 430px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero::before,
+  #hero::after,
+  .hero-streams path,
+  .hero-orb,
+  .hero-ring,
+  .scroll-line {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@keyframes heroFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-22px, -16px, 0) scale(1.08); }
+}
+
+@keyframes heroFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, 12px, 0) scale(0.92); }
+}
+
+@keyframes heroSpinSlow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes heroSpinFast {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+@keyframes streamFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -560; }
+}
+
+@keyframes textShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
