@@ -1,21 +1,32 @@
-# Luca Giacomelli — AI Advisor & Architect
+# Luca Giacomelli · AI Transformation Advisor & Architect
 
-> Independent AI advisor and architect helping startups, scale-ups, enterprises, and investors build AI that scales and delivers real business value. Based in London and San Francisco.
+> AI transformation advisor and architect based in London, working with companies, PE operating partners and investors in the UK, Europe and the US. CTO of Vendorful, where he led an AI agent transformation that moved EBITDA margin from under 10% to 85% in 9 months.
 
 ## About
 
-Luca Giacomelli is an AI advisor and architect with a rare combination of deep technical expertise and senior business training. He holds an MSc in Computer Science Engineering, conducted AI research at the University of Oxford (published at ACM CIKM and ISWC), and is completing an MBA at Imperial College London. He has 15+ years of experience in technology, has co-founded and led engineering at AI-native startups in San Francisco, and was previously a professional footballer in Italy's professional leagues.
+Luca Giacomelli is CTO of Vendorful, an RFP and vendor management software company with more than 10 years in the market, where since June 2025 he has led the company's AI transformation. Before that he spent a decade building AI and platforms that ship: a recommendation engine inside a mobile SDK with 300k installs (Covatic), a digital therapeutic serving 200K people a year (Big Health) and a platform for mental health clinics (Osmind). He holds a BSc and an MSc in Computer Science Engineering (MSc 110/110 cum laude), did AI research at the University of Oxford (published at ACM CIKM and ISWC) and is completing an MBA at Imperial College London. He was previously a professional footballer in Italy's professional leagues.
 
-**Background keywords:** AI architecture, AI strategy, machine learning, LLMs, enterprise AI, technical due diligence, Oxford AI research, Imperial College MBA, San Francisco, London.
+**Industries:** procurement and B2B software, healthcare, sport.
+
+**Background keywords:** AI transformation, AI agents, data foundation, data normalisation, AI architecture, technical due diligence, private equity value creation, procurement software, digital health, Oxford AI research, Imperial College MBA, London.
 
 ## Services
 
-- **AI Architecture Review** — Independent assessment of AI system design: data pipelines, model selection, infrastructure, scalability, and technical debt.
-- **AI Strategy & Roadmap** — Where should AI sit in your product strategy? Which capabilities to build vs. buy? Decisions made with rigour, not hype.
-- **Technical Due Diligence** — For VCs and acquirers: assessment of technical credibility, defensibility of claimed capabilities, and the true cost of scaling.
-- **AI Implementation Advisory** — Embedded advisory alongside your team to avoid classic mistakes, accelerate decisions, and ship AI that works.
+- **AI Transformation Diagnostic** · Two to three weeks mapping core processes and data, scoring readiness for AI agents, and a roadmap with the use cases that pay back first.
+- **Data Foundation Proof of Concept** · A fixed-scope proof on the client's own data: scattered spreadsheets, CRM and finance exports normalised into one queryable source of truth.
+- **AI Agent Deployment** · Agents for sales, marketing and reporting on a proven platform, with people approving every external output.
+- **Advisory and Technical Due Diligence** · Ongoing advisory for leadership teams and investors, build-or-buy decisions, and assessments of whether a target's AI is real.
 
-Works with startups, scale-ups, enterprises, and investors. From a single architecture review to ongoing monthly advisory.
+## Case studies
+
+- **Vendorful (procurement software, CTO and operator):** EBITDA margin from under 10% to 85% in 9 months by unifying company data with an AI data agent and running sales, marketing and reporting processes on AI agents with human approval. Now focused on revenue growth.
+- **Healthcare group purchasing organisation (paid proof of concept):** pricing data scattered across SharePoint, Google Drive, Salesforce and many differently formatted Excel files. Designed the platform and roadmap, built a deployable foundation, and demonstrated AI normalisation of real supplier price files into one canonical catalog. The approach became the AI data agent now in production at Vendorful.
+
+## Technical work
+
+- **Data foundation:** an AI data agent profiles each source, drafts the mapping to a canonical schema, dry-runs it, and loads only approved mappings, with a quality report on every load.
+- **Agent platform:** company-agnostic agents defined as versioned packages (manifest, skills, evals), configured per company through a profile, and run by a hosted, model-agnostic runtime.
+- **Process agents:** sales (RFP answers, demo preparation), marketing (newsletters, launches) and insights (C-suite dashboards). Agents draft; people approve.
 
 ## Insights (Articles)
 
