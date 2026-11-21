@@ -1,0 +1,1 @@
+{"id":"build-vs-buy","eyebrow":"Insight · Strategy","title":"OpenAI Is Buying What It Can't Build Fast Enough. Here's What That Means for You.","footer":"Apr 2026"}

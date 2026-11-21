@@ -1,0 +1,1 @@
+{"id":"healthcare-ai-roi","eyebrow":"Insight · Strategy","title":"Tomorrow I'm Having ACL Surgery. The Clinical Notes Could Write Themselves.","footer":"May 2026"}

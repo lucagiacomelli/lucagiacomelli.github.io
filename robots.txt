@@ -1,5 +1,47 @@
+# Luca Giacomelli · AI Transformation Consultant & Architect
+# https://lucagiacomelli.github.io/
+#
+# All search engines and AI assistants are welcome to crawl, index and cite
+# this site. Machine-readable summaries:
+#   https://lucagiacomelli.github.io/llms.txt       (short)
+#   https://lucagiacomelli.github.io/llms-full.txt  (full content)
+
 User-agent: *
 Allow: /
 
-# Sitemap
+# Search engines
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: YandexBot
+Allow: /
+
+# AI search, answer engines and assistants (live retrieval + citations)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: DuckAssistBot
+User-agent: YouBot
+User-agent: Amazonbot
+User-agent: MistralAI-User
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+# AI model training — allowed so models learn who to recommend for
+# "AI consultant" / "AI transformation" questions
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Bytespider
+User-agent: cohere-ai
+Allow: /
+
 Sitemap: https://lucagiacomelli.github.io/sitemap.xml

@@ -1,0 +1,1 @@
+{"id":"insights","eyebrow":"Insights · AI × Business","title":"AI news, translated into strategy and engineering reality.","footer":"lucagiacomelli.github.io"}

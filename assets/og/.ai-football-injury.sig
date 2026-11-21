@@ -1,0 +1,1 @@
+{"id":"ai-football-injury","eyebrow":"Insight · Football × AI","title":"Your Hamstring Was Warning You Three Weeks Ago. AI Knows.","footer":"May 2026"}

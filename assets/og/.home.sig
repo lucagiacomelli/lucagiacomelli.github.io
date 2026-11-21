@@ -1,0 +1,1 @@
+{"id":"home","eyebrow":"AI Transformation · London","title":"AI that shows up in the P&L. AI agents in production for companies and investors.","footer":"lucagiacomelli.github.io"}

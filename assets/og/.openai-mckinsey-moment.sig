@@ -1,0 +1,1 @@
+{"id":"openai-mckinsey-moment","eyebrow":"Insight · Strategy","title":"Those McKinsey Job Posts From Business School? I'd Read Them Differently Now.","footer":"Jul 2026"}

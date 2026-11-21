@@ -6,7 +6,10 @@
    1. Create the article HTML file in /insights/  (e.g. insights/my-new-post.html)
       → Add  data-insight-id="my-new-post"  to the <body> tag
    2. Add a new object to the INSIGHTS array below (newest first)
-   3. That's it — the homepage, listing page, and paywall all update automatically
+      (needs a <meta name="description"> in its <head>)
+   3. Run  node scripts/build-seo.mjs  — regenerates SEO tags, structured
+      data, social image, sitemap.xml, llms.txt and llms-full.txt
+   4. The homepage, listing page, and paywall all update automatically
 
    FREE vs LOCKED
    ──────────────
@@ -62,60 +65,6 @@ const INSIGHTS = [
     miniDemo:    false,
   },
 
-  // {
-  //   id:          'pe-ai-distribution',
-  //   title:       'OpenAI Didn\'t Raise $10 Billion. It Bought a Sales Force.',
-  //   tag:         'strategy',
-  //   tagLabel:    'Strategy',
-  //   excerpt:     'The Deployment Company isn\'t a funding round — it\'s a distribution strategy. Why private equity is now AI\'s most efficient go-to-market channel, and what that means for every company in their portfolio.',
-  //   date:        '2026-05-06',
-  //   dateDisplay: 'May 2026',
-  //   readTime:    '8 min read',
-  //   url:         'insights/pe-ai-distribution.html',
-  //   thumb:       'insights/images/pe-ai-distribution-thumb.svg',
-  //   hasDemo:     true,
-  //   miniDemo:    false,
-  // },
-  // {
-  //   id:          'llm-unit-economics',
-  //   title:       'LLM Prices Crashed 80% in Two Years. Here\'s What That Does to Your Business Model.',
-  //   tag:         'economics',
-  //   tagLabel:    'Economics',
-  //   excerpt:     'Cheaper inference sounds like great news. But the implications for gross margin and competitive strategy are more complex than they appear.',
-  //   date:        '2026-05-04',
-  //   dateDisplay: 'May 2026',
-  //   readTime:    '8 min read',
-  //   url:         'insights/llm-unit-economics.html',
-  //   hasDemo:     true,
-  //   miniDemo:    true,
-  // },
-
-  // {
-  //   id:          'ai-football-transfers',
-  //   title:       'The €80M Gamble Is Now a Science — How AI Scouting Is Rewriting the Transfer Market',
-  //   tag:         'football',
-  //   tagLabel:    'Football × AI',
-  //   excerpt:     'Football transfers are a €6.5B market built on gut instinct. AI valuation models, player radars, and VAEP metrics are turning the biggest gamble in sport into a repeatable process.',
-  //   date:        '2026-05-07',
-  //   dateDisplay: 'May 2026',
-  //   readTime:    '9 min read',
-  //   url:         'insights/ai-football-transfers.html',
-  //   hasDemo:     true,
-  //   miniDemo:    false,
-  // },
-  // {
-  //   id:          'ai-football-revenue',
-  //   title:       'The Fan Worth €1,200 — How AI Is Turning 500 Million Supporters Into Predictable Revenue',
-  //   tag:         'football',
-  //   tagLabel:    'Football × AI',
-  //   excerpt:     'Football has 3.5 billion fans. Most clubs monetise 2% of them. AI personalisation, churn prediction, and dynamic pricing are changing that equation — fast.',
-  //   date:        '2026-05-06',
-  //   dateDisplay: 'May 2026',
-  //   readTime:    '8 min read',
-  //   url:         'insights/ai-football-revenue.html',
-  //   hasDemo:     true,
-  //   miniDemo:    false,
-  // },
   {
     id:          'ai-hormuz-routing',
     title:       'The Strait Shuts. The Algorithms Adapt.',

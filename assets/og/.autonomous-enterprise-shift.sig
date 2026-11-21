@@ -1,0 +1,1 @@
+{"id":"autonomous-enterprise-shift","eyebrow":"Insight · Strategy","title":"The Autonomous Enterprise Is Here. Most Executives Are Misreading It.","footer":"May 2026"}
