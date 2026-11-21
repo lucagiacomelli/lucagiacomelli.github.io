@@ -34,6 +34,34 @@ document.addEventListener('DOMContentLoaded', () => {
   reveals.forEach(el => revealObserver.observe(el));
 
 
+  // ─── STATS: count up when scrolled into view ───
+  const counters = document.querySelectorAll('.about-stats .count');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (counters.length && !reduceMotion) {
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const duration = 1400;
+        const start = performance.now();
+        const tick = (now) => {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(target * eased);
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        el.textContent = '0';
+        requestAnimationFrame(tick);
+        countObserver.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+
+    counters.forEach(el => countObserver.observe(el));
+  }
+
+
   // ─── TICKER: pause animation on hover ─────
   const tickerWrap  = document.querySelector('.ticker-wrap');
   const tickerTrack = document.querySelector('.ticker-track');
