@@ -245,62 +245,8 @@
         studies: an agent platform that automates company processes, and a data foundation
         that turns messy company data into something agents can trust.
       </p>
-
-      <!-- Diagram 1: data foundation -->
-      <div class="diagram reveal">
-        <div class="diagram-head">
-          <h3>Data foundation: from scattered files to one source of truth</h3>
-          <span class="diagram-num">01</span>
-        </div>
-        <p class="diagram-desc">
-          Agents are only as good as the data under them. An AI data agent profiles each source,
-          proposes how it maps onto a canonical schema, and loads it only after a person approves
-          the mapping. Every load reports duplicates, rejected rows and layout changes.
-        </p>
-        <div class="flow">
-          <div class="flow-stage">
-            <div class="flow-kicker">Sources</div>
-            <div class="flow-title">Company data, as it really is</div>
-            <ul>
-              <li>CRM and finance exports</li>
-              <li>Spreadsheets with no shared layout</li>
-              <li>Supplier price lists</li>
-              <li>Databases and drives</li>
-            </ul>
-          </div>
-          <div class="flow-arrow" aria-hidden="true"></div>
-          <div class="flow-stage accent">
-            <div class="flow-kicker">AI data agent</div>
-            <div class="flow-title">Profile, map, preview</div>
-            <ul>
-              <li>Finds headers, units and tiers</li>
-              <li>Drafts the mapping to the schema</li>
-              <li>Dry run before anything loads</li>
-            </ul>
-          </div>
-          <div class="flow-arrow" aria-hidden="true"></div>
-          <div class="flow-stage">
-            <div class="flow-kicker">Human gate</div>
-            <div class="flow-title">Approve the mapping</div>
-            <ul>
-              <li>Only approved mappings load</li>
-              <li>Source systems are never written to</li>
-            </ul>
-          </div>
-          <div class="flow-arrow" aria-hidden="true"></div>
-          <div class="flow-stage dark">
-            <div class="flow-kicker">Output</div>
-            <div class="flow-title">Canonical warehouse</div>
-            <ul>
-              <li>De-duplicated entities</li>
-              <li>Quality report on every load</li>
-              <li>Ready for agents and dashboards</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Diagram 2: agent platform -->
+      
+      <!-- Diagram 1: agent platform -->
       <div class="diagram reveal">
         <div class="diagram-head">
           <h3>Agent platform: agents defined as data, run as code</h3>
@@ -352,6 +298,60 @@
               <div class="flow-title">Inside the company</div>
               <ul><li>Agents for non-engineers in the tools they already use</li></ul>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagram 2: data foundation -->
+      <div class="diagram reveal">
+        <div class="diagram-head">
+          <h3>Data foundation: from scattered files to one source of truth</h3>
+          <span class="diagram-num">01</span>
+        </div>
+        <p class="diagram-desc">
+          Agents are only as good as the data under them. An AI data agent profiles each source,
+          proposes how it maps onto a canonical schema, and loads it only after a person approves
+          the mapping. Every load reports duplicates, rejected rows and layout changes.
+        </p>
+        <div class="flow">
+          <div class="flow-stage">
+            <div class="flow-kicker">Sources</div>
+            <div class="flow-title">Company data, as it really is</div>
+            <ul>
+              <li>CRM and finance exports</li>
+              <li>Spreadsheets with no shared layout</li>
+              <li>Supplier price lists</li>
+              <li>Databases and drives</li>
+            </ul>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <div class="flow-stage accent">
+            <div class="flow-kicker">AI data agent</div>
+            <div class="flow-title">Profile, map, preview</div>
+            <ul>
+              <li>Finds headers, units and tiers</li>
+              <li>Drafts the mapping to the schema</li>
+              <li>Dry run before anything loads</li>
+            </ul>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <div class="flow-stage">
+            <div class="flow-kicker">Human gate</div>
+            <div class="flow-title">Approve the mapping</div>
+            <ul>
+              <li>Only approved mappings load</li>
+              <li>Source systems are never written to</li>
+            </ul>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <div class="flow-stage dark">
+            <div class="flow-kicker">Output</div>
+            <div class="flow-title">Canonical warehouse</div>
+            <ul>
+              <li>De-duplicated entities</li>
+              <li>Quality report on every load</li>
+              <li>Ready for agents and dashboards</li>
+            </ul>
           </div>
         </div>
       </div>
