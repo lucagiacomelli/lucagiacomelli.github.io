@@ -26,7 +26,7 @@ Luca Giacomelli is CTO of Vendorful, an RFP and vendor management software compa
 
 ## Services
 
-- **AI Transformation Diagnostic** · Two to three weeks mapping core processes and data, scoring readiness for AI agents, and a roadmap with the use cases that pay back first.
+- **AI Transformation Diagnostic, Implementation and Deployment** · Two to three weeks mapping core processes and data, scoring readiness for AI agents and picking the use cases that pay back first, then building and deploying them into production.
 - **Data Foundation Proof of Concept** · A fixed-scope proof on the client's own data: scattered spreadsheets, CRM and finance exports normalised into one queryable source of truth.
 - **AI Agent Deployment** · Agents for sales, marketing and reporting on a proven platform, with people approving every external output.
 - **Advisory and Technical Due Diligence** · Ongoing advisory for leadership teams and investors, build-or-buy decisions, and assessments of whether a target's AI is real.
